@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Collection | Aura Watches</title>
+<style>
+:root {
+    --primary-color: #d4af37;
+    --bg-color: #121212;
+    --text-light: #f4f4f4;
+    --text-dim: #a0a0a0;
+    --card-bg: #1e1e1e;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    line-height:1.6;
+}
+
+/* NAVIGATION - EXACT SAME */
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 5%;
+    background-color:rgba(18,18,18,0.95);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #333;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--primary-color);
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:20px;
+    align-items:center;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links a{
+    color:var(--text-light);
+    text-decoration:none;
+    padding:8px 12px;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    transition:0.3s;
+}
+
+.nav-links li:hover > a{
+    color:var(--primary-color);
+}
+
+/* DROPDOWN - EXACT SAME */
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#121212;
+    list-style:none;
+    padding:10px 0;
+    min-width:180px;
+    border:1px solid #333;
+    border-radius:5px;
+}
+
+.dropdown-menu li a{
+    padding:10px 20px;
+    display:block;
+}
+
+.dropdown-menu li a:hover{
+    background:rgba(212,175,55,0.1);
+    color:var(--primary-color);
+}
+
+.dropdown:hover .dropdown-menu{
+    display:block;
+}
+
+/* PAGE HEADER - EXACT SAME */
+.page-header {
+   text-align:center;
+   padding:60px 5%;
+   background: linear-gradient(135deg, var(--bg-color), #1a1a1a);
+   border-bottom:2px solid var(--primary-color);
+}
+
+.page-header h1 {
+    font-size:2.5rem;
+    margin-bottom:15px;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    color:var(--text-light);
+}
+
+.page-header p {
+    font-size:1.1rem;
+    color:var(--text-dim);
+}
+
+/* SECTIONS - EXACT SAME */
+.category-section { padding:50px 5%; border-bottom:1px solid #222; }
+.category-title { font-size:2rem; border-left:5px solid var(--primary-color); padding-left:15px; margin-bottom:40px; margin-top:20px; text-transform:uppercase; color:var(--text-light); }
+
+/* GRID - EXACT SAME */
+.watch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:25px; margin-bottom:60px; }
+.watch-card { background-color: var(--card-bg); border-radius:8px; overflow:hidden; transition:transform 0.3s ease; cursor:pointer; border:1px solid #333; position:relative; }
+.watch-card:hover { transform:translateY(-5px); box-shadow:0 5px 15px rgba(212,175,55,0.2); }
+.watch-card img.main-watch { width:100%; height:250px; object-fit:cover; border-bottom:1px solid #333; transition: transform 0.3s ease;}
+.watch-card:hover img.main-watch { transform: scale(1.05); }
+.watch-info { padding:15px; text-align:center; }
+.watch-info h3 { font-size:1.1rem; margin-bottom:5px; color: var(--text-light);}
+.watch-info p { color:var(--primary-color); font-weight:bold; font-size:1rem; }
+
+/* COLOR OPTIONS - EXACT SAME */
+.color-options {
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    position:absolute;
+    bottom:10px;
+    left:50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.watch-card:hover .color-options { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+.color-options img { width:40px; height:40px; border-radius:5px; border:1px solid #ccc; cursor:pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+.color-options img:hover { transform:scale(1.2); border-color:#888; }
+
+/* FOOTER - EXACT SAME */
+footer { padding:40px; text-align:center; background-color:#0a0a0a; border-top:1px solid #333; color:var(--text-dim); margin-top:50px; }
+
+/* RESPONSIVE - EXACT SAME */
+@media (max-width:768px){
+    .page-header h1{ font-size:2rem; }
+    .watch-grid{ grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:15px; }
+    .watch-card img.main-watch{ height:200px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation - 100% SAME -->
+<nav>
+    <div class="logo">AURA <span>WATCHES</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li class="dropdown">
+            <a href="products.html">Products</a>
+            <ul class="dropdown-menu">
+                <li><a href="smart.html">Smart Watches</a></li>
+                <li><a href="analog.html">Analog Watches</a></li>
+                <li><a href="wall.html">Wall Clocks</a></li>
+            </ul>
+        </li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="store.html">Store Locator</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Page Header - EXACT SAME -->
+<div class="page-header">
+   <center> <h1>The Smart Collection</h1></center>
+   <center> <p>Future On Your Wrist. Intelligence Meets Style.</p></center>
+</div>
+
+<!-- PREMIUM SMART WATCHES SECTION -->
+<section class="category-section" id="premium">
+    <h2 class="category-title">Premium Smart Watches</h2>
+    <div class="watch-grid">
+        <div class="watch-card">
+            <img src="images.html/samert 1.jfif" alt="Ultra Pro Max" class="main-watch">
+            
+            <div class="watch-info"><h3>Ultra Pro Max</h3><p>$399</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/smart2.jpg" alt="FitTrack Elite" class="main-watch">
+           
+            <div class="watch-info"><h3>FitTrack Elite</h3><p>$299</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/smart3.jpg" alt="Smart S9 Pro" class="main-watch">
+            
+            <div class="watch-info"><h3>Smart S9 Pro</h3><p>$449</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/smart4.avif" alt="Luxury Smart X1" class="main-watch">
+            
+            <div class="watch-info"><h3>Luxury Smart X1</h3><p>$379</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/smart5.webp" alt="Pro Series 7" class="main-watch">
+           
+            <div class="watch-info"><h3>Pro Series 7</h3><p>$499</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/smart6.webp" alt="Active Ultra" class="main-watch">
+            
+            <div class="watch-info"><h3>Active Ultra</h3><p>$349</p></div>
+        </div>
+       
+    </div>
+</section>
+
+<!-- FITNESS TRACKERS SECTION -->
+<section class="category-section" id="fitness">
+    <h2 class="category-title">Fitness Trackers</h2>
+    <div class="watch-grid">
+        <div class="watch-card">
+            <img src="images.html/fit1.webp" alt="Sport Pulse 5" class="main-watch">
+            
+            <div class="watch-info"><h3>Sport Pulse 5</h3><p>$199</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/fit2.jpg" alt="Active Track Pro" class="main-watch">
+            
+            <div class="watch-info"><h3>Active Track Pro</h3><p>$179</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/fit3.jpg" alt="Runner Elite" class="main-watch">
+            
+            <div class="watch-info"><h3>Runner Elite</h3><p>$159</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/fit4.jpg" alt="Fitness Band X" class="main-watch">
+            
+            <div class="watch-info"><h3>Fitness Band X</h3><p>$129</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/fit5.jpeg" alt="Pulse Monitor" class="main-watch">
+           
+            <div class="watch-info"><h3>Pulse Monitor</h3><p>$149</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/fit6.webp" alt="Health Band Pro" class="main-watch">
+            
+            <div class="watch-info"><h3>Health Band Pro</h3><p>$169</p></div>
+        </div>
+       
+    </div>
+</section>
+
+<!-- BUDGET SMART WATCHES -->
+<section class="category-section" id="budget">
+    <h2 class="category-title">Budget Smart Watches</h2>
+    <div class="watch-grid">
+        <div class="watch-card">
+            <img src="images.html/budget1.jpg" alt="Mini Band 5" class="main-watch">
+            
+            <div class="watch-info"><h3>Mini Band 5</h3><p>$79</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/budget2.webp" alt="Smart Band Lite" class="main-watch">
+            
+            <div class="watch-info"><h3>Smart Band Lite</h3><p>$69</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/budget3.jpg" alt="Basic Smart 1" class="main-watch">
+           
+            <div class="watch-info"><h3>Basic Smart 1</h3><p>$89</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/budget4.webp" alt="Entry Pro" class="main-watch">
+           
+            <div class="watch-info"><h3>Entry Pro</h3><p>$109</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/budget5.jpg" alt="Slim Digital" class="main-watch">
+            
+            <div class="watch-info"><h3>Slim Digital</h3><p>$95</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/budget6.webp" alt="Slim Digital" class="main-watch">
+            
+            <div class="watch-info"><h3>Slim Digital</h3><p>$95</p></div>
+        </div>
+       

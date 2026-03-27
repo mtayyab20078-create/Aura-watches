@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wall Clocks | Aura Watches</title>
+<style>
+:root {
+    --primary-gold: #d4af37;
+    --bg-dark: #0f0f0f;
+    --card-dark: #1a1a1a;
+    --text-light: #f5f5f5;
+    --text-muted: #b0b0b0;
+    --glass-bg: rgba(255,255,255,0.05);
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+    background: 
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url(images.html/wall\ clock\ main.jpg); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+
+
+:root {
+    --primary-gold: #d4af37;
+    --text-light: #f5f5f5;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+
+/* LOGO */
+.logo {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo span {
+    color: var(--primary-gold);
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+/* LINKS */
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 15px;
+    padding: 8px 5px;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* UNDERLINE ANIMATION */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--primary-gold);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--primary-gold);
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: #111;
+    min-width: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(212,175,55,0.2);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 18px;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(212,175,55,0.1);
+}
+
+/* SHOW DROPDOWN */
+.dropdown:hover .dropdown-menu {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+:root {
+    --primary-gold: #d4af37;
+    --text-light: #f5f5f5;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 6%;
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+
+/* LOGO */
+.logo {
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo span {
+    color: var(--primary-gold);
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+/* LINKS */
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 15px;
+    padding: 8px 5px;
+    transition: 0.3s;
+    position: relative;
+}
+
+/* UNDERLINE ANIMATION */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: var(--primary-gold);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+
+/* DROPDOWN */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background: #111;
+    min-width: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(212,175,55,0.2);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 18px;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(212,175,55,0.1);
+}
+
+/* SHOW DROPDOWN */
+.dropdown:hover .dropdown-menu {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+                url(images.html/wall\ clock\ main.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #fff, var(--primary-gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 20px rgba(212,175,55,0.5); }
+    to { text-shadow: 0 0 30px rgba(212,175,55,0.8), 0 0 40px rgba(212,175,55,0.4); }
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    max-width: 600px;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+/* Sections */
+.section {
+    padding: 120px 5% 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 80px;
+    font-weight: 800;
+    position: relative;
+    background: linear-gradient(45deg, var(--primary-gold), #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background: linear-gradient(145deg, var(--card-dark), rgba(26,26,26,0.8));
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(212,175,55,0.2);
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(212,175,55,0.3);
+    border-color: var(--primary-gold);
+}
+
+.card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: all 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+.card-content {
+    padding: 30px;
+    text-align: center;
+}
+
+.card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.card .price {
+    font-size: 2rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, var(--primary-gold), #ffd700);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 10px;
+}
+
+/* Color variants */
+.variants {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.card:hover .variants {
+    opacity: 1;
+}
+
+.variant {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.variant:hover {
+    transform: scale(1.2);
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 20px rgba(212,175,55,0.5);
+}
+
+
+
+
+
+/* Footer */
+footer {
+    background: rgba(10,10,10,0.95);
+    padding: 60px 5% 30px;
+    text-align: center;
+    border-top: 1px solid rgba(212,175,55,0.3);
+}
+
+.footer-logo {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, var(--primary-gold), #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 3rem; }
+    .grid { grid-template-columns: 1fr; gap: 30px; }
+    .section { padding: 80px 5% 60px; }
+    .section-title { font-size: 2.2rem; }
+    nav { padding: 15px 5%; }
+    .nav-links { gap: 20px; }
+    .logo { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particles Background -->
+<div class="particles" id="particles"></div>
+
+<!-- Navigation -->
+    <!-- UPDATED NAVBAR FOR HOME PAGE -->
+    <nav>
+        <div class="logo">AURA <span>WATCHES</span></div>
+    
+        <ul class="nav-links">
+            <li><a href="home.html">Home</a></li>
+    
+            <li class="dropdown">
+                <a href="#">Products ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="smart.html">Smart Watches</a></li>
+                    <li><a href="analog.html">Analog Watches</a></li>
+                    <li><a href="wall.html">Wall Clocks</a></li>
+                </ul>
+            </li>
+    
+            <li><a href="technology.html">Technology</a></li>
+            <li><a href="store.html">Store Locator</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+    
+
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Wall Clock Majesty</h1>
+        <p>Where time meets architectural elegance. Premium designs for the modern connoisseur.</p>
+    </div>
+</section>
+
+<!-- Modern Section -->
+<section class="section">
+    <h2 class="section-title">Modern Masterpieces</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="images.html/wall1.jpg" alt="Minimal Gold">
+            <div class="card-content">
+                <h3>Minimal Gold Frame</h3>
+                <div class="price">$299</div>
+            </div>
+           
+        </div>
+        
+        <div class="card">
+            <img src="images.html/wall2.webp" alt="Scandinavian">
+            <div class="card-content">
+                <h3>Scandinavian White</h3>
+                <div class="price">$249</div>
+            </div>
+           
+        </div>
+        
+        <div class="card">
+            <img src="images.html/wall3.webp" alt="Industrial">
+            <div class="card-content">
+                <h3>Industrial Steel</h3>
+                <div class="price">$349</div>
+            </div>
+           
+        </div>
+        
+        <div class="card">
+            <img src="images.html/wall4.webp">
+            <div class="card-content">
+                <h3>Marble Luxury</h3>
+                <div class="price">$499</div>
+            </div>
+            
+        </div>
+        
+        <div class="card">
+            <img src="images.html/wall5.webp">
+            <div class="card-content">
+                <h3>Walnut Classic</h3>
+                <div class="price">$279</div>
+            </div>
+           
+        </div>
+        
+        <div class="card">
+            <img src="images.html/wall6.webp" alt="Retro">
+            <div class="card-content">
+                <h3>Retro Brass</h3>
+                <div class="price">$389</div>
+            </div>
+            
+            
+        </div>
+            <div class="variants">
+                <div class="variant" style="background: linear-gradient(45deg, #CD7F32, #B8860B);"></div>
+                <div class="variant" style="background: linear-gradient(45deg, #d4af37, #ffd700);"></div>
+                <div class="variant" style="background: linear-gradient(45deg, #8B4513, #D2691E);"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-logo">AURA WATCHES</div>
+    <p>&copy; 2026 Aura Watches. Timeless elegance for every moment.</p>
+</footer>
+
+<script>
+    // Floating particles
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 100) {
+            nav.style.background = 'rgba(15,15,15,0.98)';
+        } else {
+            nav.style.background = 'rgba(15,15,15,0.95)';
+        }
+    });
+
+    createParticles();
+</script>
+
+</body>
+</html>

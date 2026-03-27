@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog Collection | Aura Watches</title>
+<style>
+:root {
+    --primary-color: #d4af37;
+    --bg-color: #121212;
+    --text-light: #f4f4f4;
+    --text-dim: #a0a0a0;
+    --card-bg: #1e1e1e;
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    line-height:1.6;
+}
+
+/* NAVIGATION */
+nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 5%;
+    background-color:rgba(18,18,18,0.95);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    border-bottom:1px solid #333;
+}
+
+.logo{
+    font-size:1.5rem;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--primary-color);
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:20px;
+    align-items:center;
+}
+
+.nav-links li{
+    position:relative;
+}
+
+.nav-links a{
+    color:var(--text-light);
+    text-decoration:none;
+    padding:8px 12px;
+    font-size:0.9rem;
+    text-transform:uppercase;
+    transition:0.3s;
+}
+
+.nav-links li:hover > a{
+    color:var(--primary-color);
+}
+
+/* DROPDOWN MENU */
+.dropdown-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#121212;
+    list-style:none;
+    padding:10px 0;
+    min-width:180px;
+    border:1px solid #333;
+    border-radius:5px;
+}
+
+.dropdown-menu li a{
+    padding:10px 20px;
+    display:block;
+}
+
+.dropdown-menu li a:hover{
+    background:rgba(212,175,55,0.1);
+    color:var(--primary-color);
+}
+
+.dropdown:hover .dropdown-menu{
+    display:block;
+}
+/* SECTIONS */
+.category-section { padding:50px 5%; border-bottom:1px solid #222; }
+.category-title { font-size:2rem; border-left:5px solid var(--primary-color); padding-left:15px; margin-bottom:40px; margin-top:20px; text-transform:uppercase; color:var(--text-light); }
+
+/* GRID */
+.watch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:25px; margin-bottom:60px; }
+.watch-card { background-color: var(--card-bg); border-radius:8px; overflow:hidden; transition:transform 0.3s ease; cursor:pointer; border:1px solid #333; position:relative; }
+.watch-card:hover { transform:translateY(-5px); box-shadow:0 5px 15px rgba(212,175,55,0.2); }
+.watch-card img.main-watch { width:100%; height:250px; object-fit:cover; border-bottom:1px solid #333; transition: transform 0.3s ease;}
+.watch-card:hover img.main-watch { transform: scale(1.05); }
+.watch-info { padding:15px; text-align:center; }
+.watch-info h3 { font-size:1.1rem; margin-bottom:5px; color: var(--text-light);}
+.watch-info p { color:var(--primary-color); font-weight:bold; font-size:1rem; }
+
+/* COLOR OPTIONS */
+.color-options {
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    position:absolute;
+    bottom:10px;
+    left:50%;
+    transform: translateX(-50%) translateY(10px);
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.watch-card:hover .color-options { opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto; }
+.color-options img { width:40px; height:40px; border-radius:5px; border:1px solid #ccc; cursor:pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+.color-options img:hover { transform:scale(1.2); border-color:#888; }
+
+/* FOOTER */
+footer { padding:40px; text-align:center; background-color:#0a0a0a; border-top:1px solid #333; color:var(--text-dim); margin-top:50px; }
+
+/* RESPONSIVE */
+@media (max-width:768px){
+    .page-header h1{ font-size:2rem; }
+    .watch-grid{ grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:15px; }
+    .watch-card img.main-watch{ height:200px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="logo">AURA <span>WATCHES</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li class="dropdown">
+            <a href="products.html">Products</a>
+            <ul class="dropdown-menu">
+                <li><a href="smart.html">Smart Watches</a></li>
+                <li><a href="analog.html">Analog Watches</a></li>
+                <li><a href="wall.html">Wall Clocks</a></li>
+            </ul>
+        </li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="store.html">Store Locator</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Page Header -->
+<div class="page-header">
+   <center> <h1>The Analog Collection</h1></center>
+  <center> <p>Timeless Precision. Pure Mechanical Elegance.</p></center>
+</div>
+
+<!-- LEATHER STRAPS SECTION -->
+<section class="category-section" id="leather">
+    <h2 class="category-title">Leather Straps Watches</h2>
+    <div class="watch-grid">
+        <!-- 8 leather watches -->
+        <div class="watch-card">
+            <img src="images.html/brown.png" alt="Classic Brown" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain2.webp">
+                <img src="images.html/brown 1.webp">
+                <img src="images.html/brown 2.jpg">
+            </div>
+            <div class="watch-info"><h3>Classic Brown</h3><p>$120</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/leather6.jpg" alt="Midnight Black" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/leather6.1.webp">
+                <img src="images.html/leather6.2.webp">
+                <img src="images.html/leathr6.3.webp">
+            </div>
+            <div class="watch-info"><h3>Midnight Black</h3><p>$150</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/leather7.jpg" alt="Vintage Tan" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/vintage tan 1.webp">
+                <img src="images.html/vintage tan 2.webp">
+                <img src="images.html/vintage tan 3.jpg">
+            </div>
+            <div class="watch-info"><h3>Vintage Tan</h3><p>$130</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/g&l.png" alt="Gold & Leather" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/g&l 2.jpg">
+                <img src="images.html/g&l 3.jpg">
+                <img src="images.html/g&l 4.webp">
+            </div>
+            <div class="watch-info"><h3>Gold & Leather</h3><p>$200</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/leather watch.webp" alt="Oxford Style" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/leatherwatches.1.webp">
+                <img src="images.html/leatherwatches.2.jpg">
+                <img src="images.html/leatherwatches.3.webp">
+            </div>
+            <div class="watch-info"><h3>Oxford Style</h3><p>$180</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/image.webp" alt="Elegant Brown" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/image.1.jpg">
+                <img src="images.html/image.3.webp">
+                <img src="images.html/image.2.webp">
+            </div>
+            <div class="watch-info"><h3>Elegant Brown</h3><p>$140</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/deep b.png" alt="Deep Blue" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/g&l 1.png">
+                <img src="images.html/leather2.avif">
+                <img src="images.html/leatherwatches.2.jpg">
+            </div>
+            <div class="watch-info"><h3>Deep Blue</h3><p>$160</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/leather3.webp" alt="Luxury Silver" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/leather3.1.webp">
+                <img src="images.html/leather3.2.jpg">
+                <img src="images.html/leather3.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Luxury Silver</h3><p>$220</p></div>
+        </div>
+
+        
+
+       
+    </div>
+</section>
+
+<!-- RUBBER & SILICON SECTION -->
+<section class="category-section" id="rubber">
+    <h2 class="category-title">Rubber & Silicon Watches</h2>
+    <div class="watch-grid">
+        <!-- 8 rubber watches -->
+        <div class="watch-card">
+            <img src="images.html/rubber1.jpg" alt="Sport Black" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/rubber1.1.jpg">
+                <img src="images.html/rubber1.2.jpg">
+                <img src="images.html/rubber1.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Sport Black</h3><p>$90</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/rubber2.jpg" alt="Blue Diver" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/rubber2.1.jpg">
+                <img src="images.html/rubber2.2.jpg">
+                <img src="images.html/rubber2.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Blue Diver</h3><p>$110</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/rubber3.1.webp" alt="Orange Diver" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/rubber3.jpg">
+                <img src="images.html/rubber3.2.jpg">
+                <img src="images.html/rubber3.3.jpg" alt="">
+            </div>
+            <div class="watch-info"><h3>Orange Diver</h3><p>$115</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/rubber5.jpg" alt="Red Sport" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/rubber5.1.jpg">
+                <img src="images.html/rubber5.2.webp">
+                <img src="images.html/rubber5.3.webp">
+            </div>
+            <div class="watch-info"><h3>Red Sport</h3><p>$100</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/rubber7.jpg" alt="Modern Grey" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/rubber7.1.jpg">
+                <img src="images.html/rubber7.3.webp">
+                <img src="images.html/rubber7.2.webp">
+            </div>
+            <div class="watch-info"><h3>Modern Grey</h3><p>$95</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/rubber8.jpg" alt="Steel & Rubber" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/rubber8.1.jpg">
+                <img src="images.html/rubber8.2.webp">
+                <img src="images.html/rubber8.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Steel & Rubber</h3><p>$130</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/silc.jpg" alt="Night Runner" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/silc1.jpg">
+                <img src="images.html/silc3.jpg">
+                <img src="images.html/silc2.jpg">
+            </div>
+            <div class="watch-info"><h3>Night Runner</h3><p>$105</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/lethree3.webp" alt="Sport Black" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/casio-g 1.jpg">
+                <img src="images.html/lethreee1.jpg">
+                <img src="images.html/lethreee.jpg">
+            </div>
+            <div class="watch-info"><h3>Casio-G</h3><p>$90</p></div>
+        </div>
+      
+
+       
+    </div>
+</section>
+
+<!-- CHAIN SECTION -->
+<section class="category-section" id="chain">
+    <h2 class="category-title">Chain Watches</h2>
+    <div class="watch-grid">
+        <!-- 8 chain watches -->
+        <div class="watch-card">
+            <img src="images.html/chain watch.jpg" alt="Silver Link" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chainnnn.webp">
+                <img src="images.html/cahinnn.jpeg">
+                <img src="images.html/chain.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Silver Link</h3><p>$180</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain1.jpg" alt="Gold Plated" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain1.1.jpg">
+                <img src="images.html/chain1.2.jpg">
+                <img src="images.html/chain1.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Gold Plated</h3><p>$250</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain2.webp" alt="Steel Mesh" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain2.1.avif">
+                <img src="images.html/chain2.2.webp">
+                <img src="images.html/chain2.3.avif">
+            </div>
+            <div class="watch-info"><h3>Steel Mesh</h3><p>$160</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain3.webp" alt="Rosa Gold" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain3.1.jpg">
+                <img src="images.html/chain3.2.webp">
+                <img src="images.html/chain3.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Rosa Gold</h3><p>$220</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain4.jpg" alt="Modern Link" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain4.1.png">
+                <img src="images.html/chain4.2.webp">
+                <img src="images.html/chain4.5.jpg">
+            </div>
+            <div class="watch-info"><h3>Modern Link</h3><p>$190</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain5.webp" alt="Silver Classic" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain5.1.webp">
+                <img src="images.html/chain5.2.webp">
+                <img src="images.html/chain5.3.webp">
+            </div>
+            <div class="watch-info"><h3>Silver Classic</h3><p>$175</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain7.webp" alt="Two Tone" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain7.1.webp">
+                <img src="images.html/chain7.2.webp">
+                <img src="images.html/chain7.3.webp">
+            </div>
+            <div class="watch-info"><h3>Two Tone</h3><p>$210</p></div>
+        </div>
+        <div class="watch-card">
+            <img src="images.html/chain8.jpg" alt="Luxury Chain" class="main-watch">
+            <div class="color-options">
+                <img src="images.html/chain8.1.webp">
+                <img src="images.html/chain8.2.jpg">
+                <img src="images.html/chain8.3.jpg">
+            </div>
+            <div class="watch-info"><h3>Luxury Chain</h3><p>$300</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="logo">AURA <span>WATCHES</span></div>
+    <p>&copy; 2026 Aura Watches. All rights reserved.</p>
+</footer>
+<script>
+// Select all watch cards
+document.querySelectorAll('.watch-card').forEach(card => {
+    const mainImage = card.querySelector('.main-watch');
+    const colorImages = card.querySelectorAll('.color-options img');
+
+    colorImages.forEach(colorImg => {
+        colorImg.addEventListener('mouseenter', () => {
+            mainImage.src = colorImg.src;
+        });
+        // Optional: restore original image when mouse leaves
+        colorImg.addEventListener('mouseleave', () => {
+            mainImage.src = mainImage.getAttribute('data-original');
+        });
+    });
+
+    // Save original src in data attribute
+    mainImage.setAttribute('data-original', mainImage.src);
+});
+</script>
+
+</body>
+</html>

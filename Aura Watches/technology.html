@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Watch - Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+    nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+       /* NAVBAR STYLING */
+.nav-links { display:flex; list-style:none; gap:20px; }
+.nav-links li { position:relative; }
+.nav-links a { text-decoration:none; color:var(--text-light); padding:8px; display:block; }
+.nav-links li:hover > a { color: var(--primary-color); }
+
+
+/* Dropdown menu hidden by default */
+.dropdown-menu {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#121212;
+    list-style:none;
+    padding:10px 0;
+    min-width:180px;
+    border:1px solid #333;
+    border-radius:5px;
+    z-index:1000;
+}
+.dropdown-menu li a { padding:10px 20px; color:var(--text-light); }
+.dropdown-menu li a:hover { background:rgba(212,175,55,0.1); color:var(--primary-color); }
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu { display:block; }
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+    .nav-menu {
+        display: none;
+    }
+}
+
+
+/* Reset */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif;}
+body {background-color:#0a0a0a; color:#e0e0e0; line-height:1.6;}
+h1,h2,h3{color:#f59e0b;}
+
+/* Hero */
+.hero{text-align:center;padding:100px 20px 80px;background:linear-gradient(135deg,#1f1f1f,#0a0a0a);}
+.hero h1{font-size:48px;margin-bottom:20px;}
+.hero p{font-size:18px; max-width:700px;margin:auto;color:#ccc;}
+
+/* Highlights */
+.highlight-section{padding:80px 20px; max-width:1200px;margin:auto;}
+.highlight-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.highlights{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+.highlight-card{background-color:#1a1a1a;border-left:4px solid #f59e0b; padding:30px;border-radius:12px;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.highlight-card:hover{transform:translateY(-10px); box-shadow:0 15px 30px rgba(245,158,11,0.3);}
+.highlight-card h3{font-size:22px;margin-bottom:15px;}
+.highlight-card p{font-size:16px;color:#ccc;}
+
+/* Steps */
+.steps-section{padding:80px 20px; max-width:1000px;margin:auto;}
+.steps-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.steps{display:flex;flex-direction:column; gap:40px;}
+.step{background-color:#1a1a1a;padding:25px 30px;border-radius:12px;position:relative;transition:transform 0.3s ease, box-shadow 0.3s ease;}
+.step::before{content:attr(data-step);position:absolute;left:-50px;top:20px;font-size:32px;font-weight:bold;color:#f59e0b;}
+.step h3{font-size:20px;margin-bottom:10px;}
+.step p{font-size:16px;color:#ccc;}
+
+/* Comparison */
+.comparison-section{padding:80px 20px; max-width:1200px;margin:auto;}
+.comparison-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.comparison-table{width:100%; border-collapse:collapse; color:#ccc;}
+.comparison-table th, .comparison-table td{border:1px solid #333; padding:20px; text-align:center;}
+.comparison-table th{background-color:#1a1a1a;}
+.comparison-table tr:nth-child(even){background-color:#141414;}
+.comparison-table td.feature{color:#f59e0b; font-weight:bold; text-align:left;}
+
+/* Testimonials */
+.testimonial-section{padding:80px 20px; max-width:1000px;margin:auto;}
+.testimonial-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.testimonial-card{background-color:#1a1a1a; padding:30px; border-radius:12px; box-shadow:0 5px 15px rgba(245,158,11,0.2); margin-bottom:30px;}
+.testimonial-card p{font-style:italic;color:#ccc;}
+.testimonial-card h3{margin-top:15px;color:#f59e0b;font-weight:500;}
+
+/* FAQ */
+.faq-section{padding:80px 20px; max-width:1000px;margin:auto;}
+.faq-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.faq-item{background-color:#1a1a1a;padding:25px 30px;border-radius:12px;margin-bottom:20px; cursor:pointer; transition: background 0.3s ease;}
+.faq-item:hover{background-color:#222222;}
+.faq-item p{color:#ccc;margin-top:10px; display:none;}
+
+/* CTA */
+.cta-section{padding:80px 20px;text-align:center;}
+.cta-section button{background-color:#f59e0b;color:#0a0a0a;font-size:20px;font-weight:700;padding:20px 50px;border:none;border-radius:12px;cursor:pointer;transition:all 0.3s ease;}
+.cta-section button:hover{background-color:#ddb347; transform:scale(1.05);}
+
+/* Footer */
+footer{background-color:#0f0f0f;color:#888;text-align:center;padding:40px 20px;margin-top:80px;}
+
+/* Responsive */
+@media(max-width:768px){
+.hero h1{font-size:36px;}
+.hero p{font-size:16px;}
+.step::before{left:-40px;font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+
+      <!-- Navigation -->
+    <!-- UPDATED NAVBAR FOR HOME PAGE -->
+<nav>
+    <div class="logo">AURA <span>WATCHES</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li class="dropdown">
+            <a href="">Products</a>
+            <ul class="dropdown-menu">
+                <li><a href="smart.html">Smart Watches</a></li>
+                <li><a href="analog.html">Analog Watches</a></li>
+                <li><a href="wall.html">Wall Clocks</a></li>
+            </ul>
+        </li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="store.html">Store Locator</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<h1>Next-Level Watch Technology</h1>
+<p>Discover the innovations behind Aura Watches. From long-lasting battery life to health tracking and premium craftsmanship, our technology redefines modern wearable experiences.</p>
+</section>
+
+<!-- Highlights -->
+<section class="highlight-section">
+<h2>Core Features</h2>
+<div class="highlights">
+<div class="highlight-card"><h3>Advanced Health Tracking</h3><p>Monitor heart rate, sleep, stress, and daily activity with precision and insights for a healthier lifestyle.</p></div>
+<div class="highlight-card"><h3>Smart Connectivity</h3><p>Seamless integration with smartphones and apps to keep you connected anytime, anywhere.</p></div>
+<div class="highlight-card"><h3>Durable & Water-Resistant</h3><p>Robust build quality with resistance to water, dust, and daily wear for long-lasting performance.</p></div>
+<div class="highlight-card"><h3>Customizable Watch Faces</h3><p>Personalize your Aura Watch with multiple watch faces and styles to match your mood and outfit.</p></div>
+<div class="highlight-card"><h3>Extended Battery Life</h3><p>Designed to last for days on a single charge, keeping up with your busy lifestyle.</p></div>
+<div class="highlight-card"><h3>Premium Materials</h3><p>High-quality materials and craftsmanship ensure durability and luxury feel.</p></div>
+</div>
+</section>
+
+<!-- Steps -->
+<section class="steps-section">
+<h2>How Our Technology Works</h2>
+<div class="steps">
+<div class="step" data-step="1"><h3>Sensor Integration</h3><p>Multiple sensors track health and activity metrics accurately and efficiently.</p></div>
+<div class="step" data-step="2"><h3>Smart Algorithms</h3><p>Data is analyzed in real-time using intelligent algorithms to provide actionable insights.</p></div>
+<div class="step" data-step="3"><h3>Seamless Sync</h3><p>Information syncs with your mobile app and devices to keep you updated instantly.</p></div>
+<div class="step" data-step="4"><h3>Energy Optimization</h3><p>Advanced battery management ensures extended usage without frequent charging.</p></div>
+</div>
+</section>
+
+<!-- Comparison -->
+<section class="comparison-section">
+<h2>Why Choose Aura Watch?</h2>
+<table class="comparison-table">
+<tr><th>Feature</th><th>Aura Watch</th><th>Other Watches</th></tr>
+<tr><td class="feature">Battery Life</td><td>7+ Days</td><td>1-2 Days</td></tr>
+<tr><td class="feature">Water Resistance</td><td>Up to 50m</td><td>Limited</td></tr>
+<tr><td class="feature">Health Tracking</td><td>Advanced Sensors + AI</td><td>Basic Sensors</td></tr>
+<tr><td class="feature">Customization</td><td>Multiple Faces & Styles</td><td>Limited</td></tr>
+<tr><td class="feature">Materials</td><td>Premium Metal & Leather</td><td>Plastic / Low-grade</td></tr>
+</table>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonial-section">
+<h2>What Users Say</h2>
+<div class="testimonial-card">
+<p>"Aura Watch has completely changed how I track my fitness. Sleek, powerful, and reliable!"</p>
+<h3>- Sarah M.</h3>
+</div>
+<div class="testimonial-card">
+<p>"I love the battery life and customizable faces. Truly a premium wearable experience."</p>
+<h3>- James K.</h3>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item">
+<h3>Does Aura Watch work with all smartphones?</h3>
+<p>Yes, it is compatible with both Android and iOS devices.</p>
+</div>
+<div class="faq-item">
+<h3>Is the watch waterproof?</h3>
+<p>Yes, it is water-resistant up to 50 meters.</p>
+</div>
+<div class="faq-item">
+<h3>How long does the battery last?</h3>
+<p>The battery can last 7+ days depending on usage.</p>
+</div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+<button onclick="window.location.href='collection.html'">Explore Our Collection</button>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2026 Aura Watch. All Rights Reserved.</p>
+</footer>
+
+<script>
+// FAQ toggle
+const faqs = document.querySelectorAll('.faq-item');
+faqs.forEach(faq => {
+    faq.addEventListener('click', () => {
+        const p = faq.querySelector('p');
+        p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+    });
+});
+</script>
+
+</body>
+</html>

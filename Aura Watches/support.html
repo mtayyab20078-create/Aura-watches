@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Watch - Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+    /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+       /* NAVBAR STYLING */
+.nav-links { display:flex; list-style:none; gap:20px; }
+.nav-links li { position:relative; }
+.nav-links a { text-decoration:none; color:var(--text-light); padding:8px; display:block; }
+.nav-links li:hover > a { color: var(--primary-color); }
+
+
+/* Dropdown menu hidden by default */
+.dropdown-menu {
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#121212;
+    list-style:none;
+    padding:10px 0;
+    min-width:180px;
+    border:1px solid #333;
+    border-radius:5px;
+    z-index:1000;
+}
+.dropdown-menu li a { padding:10px 20px; color:var(--text-light); }
+.dropdown-menu li a:hover { background:rgba(212,175,55,0.1); color:var(--primary-color); }
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-menu { display:block; }
+/* MOBILE RESPONSIVE */
+@media(max-width:768px){
+    .nav-menu {
+        display: none;
+    }
+}
+
+
+/* Reset */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif;}
+body {background-color:#0a0a0a; color:#e0e0e0; line-height:1.6;}
+h1,h2,h3{color:#f59e0b;}
+
+/* Hero */
+.hero{text-align:center;padding:100px 20px 80px;background:linear-gradient(135deg,#1f1f1f,#0a0a0a);}
+.hero h1{font-size:48px;margin-bottom:20px;}
+.hero p{font-size:18px; max-width:700px;margin:auto;color:#ccc;}
+
+/* Support Cards */
+.support-section{padding:80px 20px; max-width:1200px;margin:auto;}
+.support-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.support-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+.support-card{background-color:#1a1a1a;padding:30px;border-radius:12px;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.support-card:hover{transform:translateY(-10px); box-shadow:0 15px 30px rgba(245,158,11,0.3);}
+.support-card h3{font-size:22px;margin-bottom:15px;}
+.support-card p{font-size:16px;color:#ccc;}
+
+/* FAQ / Help Section */
+.faq-section{padding:80px 20px; max-width:1000px;margin:auto;}
+.faq-section h2{text-align:center;font-size:36px;margin-bottom:60px;}
+.faq-item{background-color:#1a1a1a;padding:25px 30px;border-radius:12px;margin-bottom:20px; cursor:pointer; transition: background 0.3s ease;}
+.faq-item:hover{background-color:#222222;}
+.faq-item p{color:#ccc;margin-top:10px; display:none;}
+
+/* Extra Help Section */
+.help-section{padding:60px 20px; max-width:1000px;margin:auto;}
+.help-section h2{text-align:center;font-size:32px;margin-bottom:40px;}
+.help-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
+.help-card{background-color:#1a1a1a; padding:25px 30px; border-radius:12px; transition:transform 0.3s ease, box-shadow 0.3s ease;}
+.help-card:hover{transform:translateY(-8px); box-shadow:0 12px 25px rgba(245,158,11,0.25);}
+.help-card h3{font-size:20px;margin-bottom:10px;}
+.help-card p{color:#ccc; font-size:16px;}
+
+/* CTA */
+.cta-section{padding:80px 20px;text-align:center;}
+.cta-section button{background-color:#f59e0b;color:#0a0a0a;font-size:20px;font-weight:700;padding:20px 50px;border:none;border-radius:12px;cursor:pointer;transition:all 0.3s ease;}
+.cta-section button:hover{background-color:#ddb347; transform:scale(1.05);}
+
+/* Footer */
+footer{background-color:#0f0f0f;color:#888;text-align:center;padding:40px 20px;margin-top:80px;}
+
+/* Responsive */
+@media(max-width:768px){
+.hero h1{font-size:36px;}
+.hero p{font-size:16px;}
+}
+</style>
+</head>
+<body>
+
+
+    <!-- Navigation -->
+    <!-- UPDATED NAVBAR FOR HOME PAGE -->
+<nav>
+    <div class="logo">AURA <span>WATCHES</span></div>
+    <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li class="dropdown">
+            <a href="">Products</a>
+            <ul class="dropdown-menu">
+                <li><a href="smart.html">Smart Watches</a></li>
+                <li><a href="analog.html">Analog Watches</a></li>
+                <li><a href="wall.html">Wall Clocks</a></li>
+            </ul>
+        </li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="store.html">Store Locator</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+<h1>We're Here to Help</h1>
+<p>Need assistance with your Aura Watch? Our support team is ready to provide solutions, answer questions, and ensure your experience is seamless.</p>
+</section>
+
+<!-- Support Cards -->
+<section class="support-section">
+<h2>Contact Our Support Team</h2>
+<div class="support-cards">
+<div class="support-card"><h3>Email Support</h3><p>Email us at <a href="mailto:support@aurawatch.com" style="color:#f59e0b;text-decoration:none;">support@aurawatch.com</a> and we’ll respond within 24 hours.</p></div>
+<div class="support-card"><h3>Phone Support</h3><p>Call us at <a href="tel:+923001234567" style="color:#f59e0b;text-decoration:none;">+92 300 1234567</a> for immediate assistance.</p></div>
+<div class="support-card"><h3>Live Chat</h3><p>Connect with our support agents instantly through our website chat feature available 9am–9pm.</p></div>
+<div class="support-card"><h3>Warranty & Repairs</h3><p>Request service, repairs, or check warranty details for your Aura Watch directly through our support portal.</p></div>
+<div class="support-card"><h3>Social Media Support</h3><p>Reach out via Instagram, Facebook, or Twitter for quick tips and assistance.</p></div>
+<div class="support-card"><h3>In-Store Support</h3><p>Visit any Aura Watch store for personalized help, setup, and repairs.</p></div>
+</div>
+</section>
+
+<!-- FAQ / Help Section -->
+<section class="faq-section">
+<h2>Common Questions</h2>
+<div class="faq-item">
+<h3>How do I register my watch?</h3>
+<p>Visit our support portal and follow the registration steps with your purchase details.</p>
+</div>
+<div class="faq-item">
+<h3>My watch isn’t syncing with my phone. What should I do?</h3>
+<p>Restart both devices, ensure Bluetooth is enabled, and update the app to the latest version.</p>
+</div>
+<div class="faq-item">
+<h3>Can I replace a strap or accessory?</h3>
+<p>Yes, Aura Watch offers authorized strap replacements and accessories through our support portal.</p>
+</div>
+<div class="faq-item">
+<h3>How do I track my repair status?</h3>
+<p>Check your repair request status via our online support portal using your repair ticket number.</p>
+</div>
+<div class="faq-item">
+<h3>Do you provide international support?</h3>
+<p>Yes, Aura Watch provides global support via email, phone, and online chat.</p>
+</div>
+<div class="faq-item">
+<h3>What is the turnaround time for repairs?</h3>
+<p>Most repairs are completed within 5–7 business days depending on the issue and location.</p>
+</div>
+</section>
+
+<!-- Extra Help / Tips Section -->
+<section class="help-section">
+<h2>Troubleshooting & Service Tips</h2>
+<div class="help-cards">
+<div class="help-card"><h3>Battery Saving</h3><p>Enable power-saving mode and reduce screen brightness to extend battery life.</p></div>
+<div class="help-card"><h3>Software Updates</h3><p>Keep your watch firmware updated to enjoy the latest features and fixes.</p></div>
+<div class="help-card"><h3>Reset Instructions</h3><p>If the watch malfunctions, perform a soft reset or factory reset following our guide.</p></div>
+<div class="help-card"><h3>Authorized Repairs</h3><p>Only use authorized service centers to maintain warranty coverage and performance.</p></div>
+<div class="help-card"><h3>Live Assistance Reminder</h3><p>Need instant help? Use our Live Chat or call our support team for real-time assistance.</p></div>
+<div class="help-card"><h3>Pro Tips</h3><p>Refer to our user guide and video tutorials for common issues and optimization tips.</p></div>
+</div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section">
+<button onclick="window.location.href='collection.html'">Explore Our Collection</button>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>&copy; 2026 Aura Watch. All Rights Reserved.</p>
+</footer>
+
+<script>
+// FAQ toggle
+const faqs = document.querySelectorAll('.faq-item');
+faqs.forEach(faq => {
+    faq.addEventListener('click', () => {
+        const p = faq.querySelector('p');
+        p.style.display = (p.style.display === 'block') ? 'none' : 'block';
+    });
+});
+</script>
+
+</body>
+</html>
